@@ -18,3 +18,9 @@ Single-page static site (`index.html`), served with GitHub Pages.
 `video/fazlu-trailer.mp4` — a 30-second 1920×1080 channel trailer with music, drawn in code by `video/trailer.py` (Python + Pillow + numpy + ffmpeg): hook → Fazlu logo → three topics (AI tools, mobile video, AI updates) → "Aazhchayil 2 puthiya videos" → Subscribe.
 
 Render it yourself with `python video/trailer.py`, or edit the text in `trailer.py` and push — the **Render videos** workflow renders both videos again.
+
+## Character animation (Shorts / Reels)
+
+`video/fazlu-character-short.mp4` — a 26-second 1080×1920 cartoon animation with music, drawn in code by `video/character.py`: the Fazlu character walks in and says hi, raises his phone to record, asks an AI assistant for a video idea, shows Shoot → Edit → Upload, and ends with "Subscribe cheyyu!".
+
+Render it yourself with `python video/character.py`; the **Render videos** workflow re-renders it when the file changes.
