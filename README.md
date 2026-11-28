@@ -24,3 +24,11 @@ Render it yourself with `python video/trailer.py`, or edit the text in `trailer.
 `video/fazlu-character-short.mp4` — a 26-second 1080×1920 cartoon animation with music, drawn in code by `video/character.py`: the Fazlu character walks in and says hi, raises his phone to record, asks an AI assistant for a video idea, shows Shoot → Edit → Upload, and ends with "Subscribe cheyyu!".
 
 Render it yourself with `python video/character.py`; the **Render videos** workflow re-renders it when the file changes.
+
+## NIGHT GUARD — superhero series
+
+An original superhero cartoon series. **Episode 1: Shakthi** (`video/nightguard-ep1.mp4`, 57 s, 1920×1080, with sound effects) is drawn in code by `video/nightguard.py`.
+
+Story: Abu Dhabi, 2:13 at night. A Malayali security supervisor on night shift sees a CCTV screen glitch; a surge from the monitor wall gives him a new power, he becomes **Night Guard**, flies across the city and stops a thief in the parking lot with an energy ring. *Episode 2 udan varunnu…*
+
+Render it yourself with `python video/nightguard.py` (takes a few minutes).

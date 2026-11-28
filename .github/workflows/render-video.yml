@@ -10,6 +10,7 @@ on:
       - "video/intro.py"
       - "video/trailer.py"
       - "video/character.py"
+      - "video/nightguard.py"
       - "video/fonts/**"
 
 permissions:
@@ -32,6 +33,7 @@ jobs:
           python video/intro.py
           python video/trailer.py
           python video/character.py
+          python video/nightguard.py
 
       - name: Upload video
         uses: actions/upload-artifact@v4
@@ -41,11 +43,12 @@ jobs:
             video/fazlu-intro.mp4
             video/fazlu-trailer.mp4
             video/fazlu-character-short.mp4
+            video/nightguard-ep1.mp4
 
       - name: Commit the new video
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add video/fazlu-intro.mp4 video/fazlu-trailer.mp4 video/fazlu-character-short.mp4
+          git add video/fazlu-intro.mp4 video/fazlu-trailer.mp4 video/fazlu-character-short.mp4 video/nightguard-ep1.mp4
           git diff --cached --quiet || git commit -m "Render videos [skip ci]"
           git push
