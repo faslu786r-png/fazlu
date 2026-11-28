@@ -12,3 +12,9 @@ Single-page static site (`index.html`), served with GitHub Pages.
 
 - Render it yourself: `python video/intro.py`
 - Or let GitHub do it: change `video/intro.py` (text, colours, timing) and push — the **Render intro video** workflow in the Actions tab renders it again and commits the new MP4. You can also start it by hand there with **Run workflow**.
+
+## Channel trailer (30 s)
+
+`video/fazlu-trailer.mp4` — a 30-second 1920×1080 channel trailer with music, drawn in code by `video/trailer.py` (Python + Pillow + numpy + ffmpeg): hook → Fazlu logo → three topics (AI tools, mobile video, AI updates) → "Aazhchayil 2 puthiya videos" → Subscribe.
+
+Render it yourself with `python video/trailer.py`, or edit the text in `trailer.py` and push — the **Render videos** workflow renders both videos again.
