@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fazlu — AI &amp; Mobile Video, Malayalathil</title>
+<meta name="description" content="Fazlu YouTube channel: AI tools, mobile video editing, AI updates — Malayalathil, Kerala-yilum Gulf-ilum ulla Malayali youth-inu vendi.">
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#16161a; --line:#26262c;
+    --text:#f2efe9; --muted:#a19d96; --red:#ff3b30; --amber:#ffb347;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);
+    font-family:"Noto Sans Malayalam","Manjari","Segoe UI",system-ui,sans-serif;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,13,15,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
+  .logo span{color:var(--red)}
+  .navlinks{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--text)}
+
+  header{padding:90px 0 70px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,59,48,.28),transparent 65%);pointer-events:none}
+  .tag{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+  h1{font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:14ch}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{margin-top:22px;font-size:1.15rem;color:var(--muted);max-width:52ch}
+  .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{filter:brightness(1.1)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .play{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.02em;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:38px;max-width:60ch}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .card .num{font-size:.8rem;color:var(--amber);letter-spacing:.1em;margin-bottom:14px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  .schedule{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .slot{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:22px 24px}
+  .slot b{display:block;font-size:1.25rem;margin-bottom:4px}
+  .slot span{color:var(--muted);font-size:.95rem}
+
+  .goal{background:linear-gradient(120deg,#1d0f0e,#16161a);border:1px solid #3a1d1a;border-radius:22px;padding:40px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+  .goal .big{font-size:clamp(3rem,9vw,5.5rem);font-weight:800;line-height:1;color:var(--red);letter-spacing:-.04em}
+  .goal p{color:var(--muted);max-width:40ch}
+
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .facts{list-style:none;display:grid;gap:12px}
+  .facts li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .facts li b{color:var(--text)}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:720px){
+    .navlinks{display:none}
+    header{padding:64px 0 54px}
+    .schedule,.about{grid-template-columns:1fr}
+    .goal{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Fazlu<span>.</span></a>
+    <div class="navlinks">
+      <a href="#topics">Videos</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="tag">YouTube · Malayalam</div>
+    <h1>AI-um mobile video-um, <em>Malayalathil.</em></h1>
+    <p class="lead">Puthiya AI tools engane upayogikkaam, phone-il thanne nalla videos engane undaakkaam. Kerala-yilum Gulf-ilum ulla Malayali youth-inu vendi, simple aayi.</p>
+    <div class="cta">
+      <!-- TODO: YouTube channel link ivide idanam -->
+      <a class="btn btn-red" href="#" id="subscribe"><span class="play"></span> Subscribe on YouTube</a>
+      <a class="btn btn-ghost" href="#topics">Enthaanu channel-il?</a>
+    </div>
+  </div>
+</header>
+
+<section id="topics">
+  <div class="wrap">
+    <h2>Channel-il enthellam</h2>
+    <p class="sub">Jargon illaathe, phone maathram vechu cheyyaan pattunna karyangal.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>AI tools, step by step</h3>
+        <p>Claude, ChatGPT, Gemini pole ulla AI tools daily life-ilum joli-yilum engane upayogikkaam.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Mobile video making</h3>
+        <p>Phone-il shoot cheythu, edit cheythu, reels-um shorts-um undaakkunna vidham.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>AI updates</h3>
+        <p>AI lokathu varunna puthiya maattangal, Malayalathil, chuzhukki.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Gulf life + tech</h3>
+        <p>Gulf-il joli cheyyunna Malayalikalkku upakarappedunna tech tips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>Puthiya videos</h2>
+    <p class="sub">Aazhchayil randu videos.</p>
+    <div class="schedule">
+      <div class="slot"><b>Video 1</b><span>Weekend-il shoot, aazhchayil release</span></div>
+      <div class="slot"><b>Video 2</b><span>Weekend-il shoot, aazhchayil release</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="goal">
+      <div>
+        <div class="big">1,000</div>
+        <div style="margin-top:8px;font-weight:700">Subscribers — aadyathe lakshyam</div>
+      </div>
+      <p>Ningal oru subscribe cheythaal ee lakshyathilekku oru step koodi adukkum. Videos ishtappettaal friends-inu share cheyyu.</p>
+      <a class="btn btn-red" href="#" id="subscribe2"><span class="play"></span> Subscribe</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Njan Fazlu</h2>
+      <p>Kerala-yil ninnu ulla, UAE-yil joli cheyyunna oru Malayali. AI-yum videos-um enikku valare ishtamaanu. Njan padikkunnathu ellam ningalumaayi Malayalathil share cheyyaan aanu ee channel.</p>
+      <p>Ellaa videos-um phone-il aanu undaakkunnathu. Valiya setup illaathe thanne nalla content undaakkaam ennu kaanikkaanum koodiyaanu ithu.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Bhasha:</b> Malayalam</li>
+      <li><b>Topics:</b> AI tools, mobile video, AI news</li>
+      <li><b>Audience:</b> Kerala-yilum Gulf-ilum ulla Malayali youth</li>
+      <li><b>Upload:</b> Aazhchayil 2 videos</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Fazlu</span>
+    <span>AI · Mobile Video · Malayalam</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
