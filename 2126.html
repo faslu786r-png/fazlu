@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The world in 2126 — Fazlu</title>
+<meta name="description" content="The world, 100 years from now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&amp;family=Unbounded:wght@400;500;800&amp;display=swap">
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#16161a; --line:#26262c;
+    --text:#f2efe9; --muted:#a19d96; --red:#ff3b30; --amber:#ffb347;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);
+    font-family:"Noto Sans Malayalam","Manjari","Segoe UI",system-ui,sans-serif;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,13,15,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
+  .logo span{color:var(--red)}
+  .navlinks{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--text)}
+
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+
+  /* Artwork: every size is in --u, one design pixel, so the poster scales as a whole. */
+  .art{position:relative;container-type:inline-size;font-family:"Unbounded",system-ui,sans-serif;font-weight:500}
+  .stage{position:relative;overflow:hidden}
+  .stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .art h1,.art h2{font-weight:800;line-height:1;letter-spacing:-.04em}
+
+  .coast{--u:calc(100cqw / 1200);background:#0B2730;color:#FFF6DF}
+  .coast .stage{aspect-ratio:1200/1600;background:#0F4453}
+  .coast .title{position:absolute;left:calc(60*var(--u));top:calc(56*var(--u))}
+  .coast .title p{font-size:calc(30*var(--u));line-height:1.3}
+  .coast h1{font-size:calc(300*var(--u));margin:calc(4*var(--u)) 0 0 calc(-12*var(--u))}
+  .coast .labels{list-style:none;font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;font-size:calc(24*var(--u));line-height:1.2}
+  .coast .labels li{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u))}
+  .coast .labels .right{text-align:right}
+  .coast .labels .ink{color:#0B2730}
+  .coast .labels .low{top:auto;bottom:calc(var(--b)*var(--u))}
+  .coast .line{position:absolute;left:calc(60*var(--u));top:calc(1486*var(--u));width:calc(660*var(--u));font-size:calc(28*var(--u));line-height:1.35}
+
+  .life{--u:calc(100cqw / 1600);background:#070A1C;color:#FFF1C9}
+  .life .stage{aspect-ratio:1600/2400}
+  .life .foot{position:absolute;left:calc(80*var(--u));right:calc(80*var(--u));top:calc(2172*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(60*var(--u))}
+  .life h2{font-size:calc(200*var(--u));color:#FFDF94}
+  .life .words{width:calc(760*var(--u));display:flex;flex-direction:column;gap:calc(14*var(--u))}
+  .life .words p{font-size:calc(42*var(--u));line-height:1.3}
+  .life .words .small{font-weight:400;font-size:calc(26*var(--u));line-height:1.4;color:#F7E3B4}
+
+  .beneath{--u:calc(100cqw / 1080);color:#FFF6E6}
+  .beneath .stage{aspect-ratio:1080/1920;background:#10253A}
+  .beneath canvas{cursor:grab;touch-action:pan-y}
+  .beneath canvas:active{cursor:grabbing}
+  .beneath h2{position:absolute;left:calc(64*var(--u));top:calc(72*var(--u));font-size:calc(170*var(--u));pointer-events:none}
+  .beneath p{position:absolute;left:calc(72*var(--u));right:calc(72*var(--u));bottom:calc(96*var(--u));font-weight:400;font-size:calc(40*var(--u));line-height:1.4;pointer-events:none}
+  .beneath .below{opacity:0}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:720px){
+    .navlinks{display:none}
+    section{padding:0 0 40px;border-bottom:0}
+    section .wrap{padding:0}
+    /* Poster captions would be unreadably small here, so they move under the art. */
+    .coast .title p{font-size:max(14px,calc(30*var(--u)))}
+    .coast .line{position:static;width:auto;padding:22px 22px 0;font-size:1.1rem}
+    .coast .labels{padding:16px 22px 28px;font-size:1rem;line-height:1.4;display:grid;gap:6px}
+    .coast .labels li{position:static;width:auto}
+    .coast .labels .right{text-align:left}
+    .coast .labels .ink{color:inherit}
+    .life .foot{position:static;display:block;padding:0 22px 28px}
+    .life .stage{aspect-ratio:1600/2160}
+    .life .stage svg{height:auto}
+    .life h2{font-size:3.4rem}
+    .life .words{width:auto;margin-top:10px;gap:6px}
+    .life .words p{font-size:1.1rem}
+    .life .words .small{font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">Fazlu<span>.</span></a>
+    <div class="navlinks">
+      <a href="index.html#topics">Videos</a>
+      <a href="index.html#schedule">Schedule</a>
+      <a href="index.html#about">About</a>
+      <a href="2126.html" aria-current="page">2126</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="art coast">
+      <div class="stage">
+<svg role="img" aria-label="Sunrise over a coastal city in 2126: garden towers, a magnetic train, floating neighbourhoods, a lift to orbit and a family watching from the shore" viewBox="0 0 1200 1600">
+<defs>
+<pattern id="win" width="22" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="14" height="6" rx="2" fill="#F2D58A"/></pattern>
+<pattern id="winDark" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="12" height="7" rx="2" fill="#12414C"/></pattern>
+<g id="tree"><rect x="-2" y="-14" width="4" height="14" fill="#0B2730"/><circle cx="0" cy="-24" r="14" fill="#2E8B57"/><circle cx="-6" cy="-28" r="8" fill="#5DB56B"/></g>
+<g id="floor"><rect x="-84" y="12" width="168" height="24" fill="#12414C"/><rect x="-74" y="17" width="30" height="13" rx="2" fill="#F2D58A"/><rect x="-36" y="17" width="30" height="13" rx="2" fill="#FFF6DF"/><rect x="2" y="17" width="30" height="13" rx="2" fill="#F2D58A"/><rect x="40" y="17" width="30" height="13" rx="2" fill="#2A7F84"/><circle cx="-88" cy="8" r="11" fill="#2E8B57"/><circle cx="-72" cy="5" r="13" fill="#5DB56B"/><circle cx="-54" cy="8" r="10" fill="#2E8B57"/><circle cx="62" cy="8" r="10" fill="#5DB56B"/><circle cx="78" cy="5" r="13" fill="#2E8B57"/><circle cx="93" cy="9" r="9" fill="#5DB56B"/><rect x="-104" y="34" width="208" height="10" rx="5" fill="#FFF6DF"/><path d="M-92 44c0 10 4 12 4 18M-78 44c0 6-3 8-3 13M84 44c0 10-4 12-4 17" fill="none" stroke="#2E8B57" stroke-width="4" stroke-linecap="round"/></g>
+<g id="pod"><ellipse cx="0" cy="0" rx="22" ry="9" fill="#FFF6DF"/><path d="M2-8a20 8 0 0 1 19 7H2z" fill="#12414C"/><rect x="-30" y="-9" width="14" height="4" rx="2" fill="#FF6B3D"/><rect x="-30" y="6" width="14" height="4" rx="2" fill="#FF6B3D"/></g>
+<g id="home"><path d="M-22 0v-26q0-20 22-20t22 20V0z" fill="#FFF6DF"/><path d="M-22-26q0-20 22-20t22 20z" fill="#FF6B3D"/><rect x="-13" y="-20" width="10" height="12" rx="2" fill="#12414C"/><rect x="4" y="-20" width="9" height="20" rx="2" fill="#12414C"/></g>
+<g id="mangrove"><path d="M0-60C-4-30-34-20-44 20M0-60C-2-30-14-10-18 22M0-60C2-30 14-10 16 22M0-60C6-30 34-20 46 20M0-54v76" fill="none" stroke="#0B2730" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="-92" rx="70" ry="38" fill="#1F6B4A"/><ellipse cx="-34" cy="-108" rx="42" ry="28" fill="#2E8B57"/><ellipse cx="30" cy="-116" rx="46" ry="30" fill="#2E8B57"/><ellipse cx="22" cy="-128" rx="26" ry="14" fill="#5DB56B"/><ellipse cx="-42" cy="-118" rx="22" ry="11" fill="#5DB56B"/></g>
+</defs>
+
+<circle cx="600" cy="820" r="700" fill="#155766"/>
+<circle cx="600" cy="820" r="560" fill="#237078"/>
+<circle cx="600" cy="820" r="430" fill="#6DB7A2"/>
+<circle cx="600" cy="820" r="315" fill="#F2D58A"/>
+<circle cx="600" cy="820" r="205" fill="#FF6B3D"/>
+
+<g fill="#FFF6DF"><circle cx="70" cy="420" r="3"/><circle cx="1010" cy="70" r="3"/><circle cx="1160" cy="300" r="3"/><circle cx="780" cy="54" r="2.5"/><circle cx="40" cy="640" r="2.5"/><circle cx="980" cy="330" r="2.5"/><circle cx="1168" cy="560" r="3"/><circle cx="470" cy="40" r="2.5"/></g>
+
+<circle cx="140" cy="496" r="58" fill="#FFF6DF"/>
+<path d="M140 438a58 58 0 0 1 0 116a76 76 0 0 0 0-116z" fill="#D9CFAF"/>
+<circle cx="118" cy="478" r="9" fill="#E4DABB"/><circle cx="106" cy="512" r="6" fill="#E4DABB"/>
+<path d="M112 528a12 12 0 0 1 24 0zM134 528a8 8 0 0 1 16 0z" fill="#12414C"/>
+<g fill="#FF6B3D"><circle cx="124" cy="523" r="2.6"/><circle cx="142" cy="525" r="2"/><circle cx="158" cy="516" r="2.4"/></g>
+
+<path d="M1090 0V960" stroke="#FFF6DF" stroke-width="4"/>
+<g transform="translate(1090 330)"><rect x="-15" y="-34" width="30" height="68" rx="15" fill="#FF6B3D"/><rect x="-9" y="-20" width="18" height="24" rx="8" fill="#FFF6DF"/></g>
+<g transform="translate(1090 700)"><rect x="-13" y="-30" width="26" height="60" rx="13" fill="#FFF6DF"/><rect x="-8" y="-17" width="16" height="20" rx="7" fill="#12414C"/></g>
+<path d="M1040 1000l36-150h28l36 150z" fill="#12414C"/><rect x="1062" y="840" width="56" height="14" rx="7" fill="#FFF6DF"/>
+
+<g fill="#3F9390"><path d="M0 1000V800q30-40 60 0v200zM330 1000V850l40-30 40 30v150zM700 1000V780q24-50 48 0v220zM980 1000V760l30-24 30 24v240zM1140 1000V820q30-34 60 0v180z"/></g>
+<g fill="#2A7F84"><path d="M290 1000v-90h70v90zM660 1000v-120q22-26 44 0v120zM960 1000v-150h46v150z"/></g>
+
+<g><path d="M412 1000V842q0-52 46-52t46 52v158z" fill="#FFF6DF"/><path d="M412 1000V842q0-52 46-52t46 52v158z" fill="url(#winDark)"/><path d="M540 1000V880q0-44 40-44t40 44v120z" fill="#12414C"/><path d="M540 1000V880q0-44 40-44t40 44v120z" fill="url(#win)"/><path d="M496 900q26-18 52 0v16q-26-14-52 0z" fill="#2E8B57"/><use href="#tree" x="458" y="796"/><use href="#tree" x="580" y="842"/></g>
+
+<g>
+<path d="M790 1000C846 860 846 760 822 640C818 606 842 566 884 548C926 566 950 606 946 640C922 760 922 860 978 1000z" fill="#12414C"/>
+<path d="M790 1000C846 860 846 760 822 640C818 606 842 566 884 548C926 566 950 606 946 640C922 760 922 860 978 1000z" fill="url(#win)"/>
+<path d="M821 622C860 660 912 660 947 622L944 664C908 694 858 694 826 664zM835 740C866 768 902 768 933 740L931 776C900 802 866 802 838 776zM835 846C866 874 902 874 931 846L936 882C904 908 860 908 828 882z" fill="#2E8B57"/>
+<g fill="#5DB56B"><circle cx="838" cy="650" r="12"/><circle cx="872" cy="664" r="14"/><circle cx="912" cy="660" r="12"/><circle cx="850" cy="764" r="11"/><circle cx="886" cy="774" r="13"/><circle cx="918" cy="764" r="10"/><circle cx="842" cy="872" r="12"/><circle cx="880" cy="882" r="14"/><circle cx="920" cy="872" r="12"/></g>
+<path d="M884 548V500" stroke="#FFF6DF" stroke-width="5" stroke-linecap="round"/><circle cx="884" cy="498" r="7" fill="#FF6B3D"/>
+</g>
+
+<g>
+<use href="#floor" x="192" y="956"/><use href="#floor" x="200" y="912"/><use href="#floor" x="210" y="868"/><use href="#floor" x="216" y="824"/><use href="#floor" x="214" y="780"/><use href="#floor" x="204" y="736"/><use href="#floor" x="192" y="692"/><use href="#floor" x="182" y="648"/>
+<use href="#tree" x="140" y="654"/><use href="#tree" x="176" y="650"/><use href="#tree" x="214" y="654"/>
+</g>
+
+<path d="M306 736h30" stroke="#0B2730" stroke-width="3"/><circle cx="306" cy="736" r="5" fill="#0B2730"/>
+
+<use href="#pod" x="650" y="560"/><use href="#pod" x="730" y="596"/><use href="#pod" x="430" y="612"/>
+<path d="M560 690q12-12 22 0q10-12 22 0M620 720q9-9 17 0q8-9 17 0M530 736q8-8 15 0q7-8 15 0" fill="none" stroke="#0B2730" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="0" y="1000" width="1200" height="600" fill="#0F5563"/>
+<g fill="#FF6B3D"><rect x="410" y="1052" width="380" height="12" rx="6"/><rect x="452" y="1084" width="300" height="12" rx="6"/><rect x="420" y="1118" width="350" height="14" rx="7"/><rect x="476" y="1156" width="262" height="14" rx="7"/><rect x="440" y="1196" width="330" height="16" rx="8"/><rect x="490" y="1240" width="250" height="16" rx="8"/><rect x="456" y="1286" width="310" height="18" rx="9"/><rect x="500" y="1336" width="230" height="18" rx="9"/><rect x="470" y="1386" width="280" height="20" rx="10"/></g>
+<g fill="#F2D58A"><rect x="540" y="1068" width="130" height="8" rx="4"/><rect x="560" y="1138" width="100" height="8" rx="4"/><rect x="530" y="1220" width="150" height="8" rx="4"/><rect x="560" y="1316" width="110" height="9" rx="4"/></g>
+<g fill="#237078"><rect x="60" y="1070" width="170" height="8" rx="4"/><rect x="880" y="1120" width="180" height="8" rx="4"/><rect x="1020" y="1310" width="140" height="9" rx="4"/><rect x="40" y="1330" width="150" height="9" rx="4"/><rect x="300" y="1300" width="110" height="9" rx="4"/><rect x="820" y="1330" width="120" height="9" rx="4"/></g>
+
+<g fill="#0B2730"><rect x="0" y="996" width="1200" height="12"/><path d="M90 1008h28l-6 34H96zM330 1008h28l-6 34h-16zM570 1008h28l-6 34h-16zM810 1008h28l-6 34h-16zM1050 1008h28l-6 34h-16z"/></g>
+<g><path d="M250 990V972q0-20 22-20H690q58 0 84 38z" fill="#FFF6DF"/><path d="M250 974h502q12 8 22 16H250z" fill="#FF6B3D"/><path d="M700 958q36 4 52 20h-52z" fill="#12414C"/><g fill="#12414C"><rect x="274" y="959" width="44" height="13" rx="5"/><rect x="330" y="959" width="44" height="13" rx="5"/><rect x="386" y="959" width="44" height="13" rx="5"/><rect x="442" y="959" width="44" height="13" rx="5"/><rect x="498" y="959" width="44" height="13" rx="5"/><rect x="554" y="959" width="44" height="13" rx="5"/><rect x="610" y="959" width="44" height="13" rx="5"/></g></g>
+
+<g transform="translate(236 1190)"><ellipse cx="0" cy="16" rx="176" ry="26" fill="#0B2730"/><ellipse cx="0" cy="4" rx="176" ry="26" fill="#FFF6DF"/><ellipse cx="0" cy="0" rx="162" ry="20" fill="#5DB56B"/><use href="#tree" x="-134" y="0"/><use href="#home" x="-92" y="2"/><use href="#home" x="-34" y="-4"/><use href="#tree" x="4" y="-2"/><use href="#home" x="44" y="4"/><use href="#home" x="100" y="0"/><use href="#tree" x="140" y="2"/></g>
+<g transform="translate(980 1232) scale(.86)"><ellipse cx="0" cy="16" rx="150" ry="24" fill="#0B2730"/><ellipse cx="0" cy="4" rx="150" ry="24" fill="#FFF6DF"/><ellipse cx="0" cy="0" rx="136" ry="18" fill="#5DB56B"/><use href="#home" x="-86" y="2"/><use href="#tree" x="-46" y="0"/><use href="#home" x="0" y="0"/><use href="#home" x="54" y="4"/><use href="#tree" x="102" y="2"/></g>
+
+<g transform="translate(742 1190)"><path d="M-84 0H92L66 34H-52Q-74 26-84 0z" fill="#0B2730"/><path d="M-78 8H86" stroke="#FF6B3D" stroke-width="5"/><path d="M-6 0V-140" stroke="#0B2730" stroke-width="6" stroke-linecap="round"/><path d="M-40-132Q60-104 82-10L0-10Q14-70-40-132z" fill="#FFF6DF"/><path d="M-6-116Q22-74 14-10M22-94Q50-60 50-10M10-62L66-52M12-32L78-28" fill="none" stroke="#237078" stroke-width="4"/></g>
+
+<path d="M0 1452Q300 1424 600 1440T1200 1428V1600H0z" fill="#0B2730"/>
+<use href="#mangrove" x="66" y="1426"/><use href="#mangrove" x="196" y="1446"/><use href="#mangrove" x="1140" y="1420"/><use href="#mangrove" x="1010" y="1440"/>
+
+<g transform="translate(560 1444)">
+<path d="M-28-124Q0-140 28-124L40 0H-40z" fill="#FFF6DF"/><path d="M0-128V0" stroke="#D9CFAF" stroke-width="4"/>
+<path d="M-26-120Q-46-80-40-48" fill="none" stroke="#FFF6DF" stroke-width="16" stroke-linecap="round"/><circle cx="-40" cy="-40" r="8" fill="#8A5237"/>
+<path d="M26-120Q44-90 58-62" fill="none" stroke="#FFF6DF" stroke-width="16" stroke-linecap="round"/><circle cx="62" cy="-56" r="8" fill="#8A5237"/>
+<rect x="-8" y="-144" width="16" height="18" fill="#8A5237"/><circle cx="0" cy="-160" r="22" fill="#0B2730"/>
+</g>
+<g transform="translate(652 1442)">
+<path d="M-18-70Q0-80 18-70L28-14H-28z" fill="#F2D58A"/><path d="M-10-14V4M10-14V4" stroke="#8A5237" stroke-width="9" stroke-linecap="round"/>
+<path d="M-16-66L-28-54" stroke="#F2D58A" stroke-width="11" stroke-linecap="round"/>
+<path d="M16-66L42-96" stroke="#F2D58A" stroke-width="11" stroke-linecap="round"/><circle cx="46" cy="-101" r="6" fill="#8A5237"/>
+<circle cx="0" cy="-92" r="18" fill="#0B2730"/><circle cx="-17" cy="-104" r="8" fill="#0B2730"/><circle cx="17" cy="-104" r="8" fill="#0B2730"/>
+</g>
+<g transform="translate(446 1376)"><ellipse cx="0" cy="62" rx="24" ry="5" fill="#071B22"/><circle cx="0" cy="0" r="24" fill="#FFF6DF"/><path d="M-24 2h48a24 24 0 0 1-48 0z" fill="#2A7F84"/><rect x="-14" y="-10" width="28" height="12" rx="6" fill="#12414C"/><circle cx="-6" cy="-4" r="2.5" fill="#F2D58A"/><circle cx="6" cy="-4" r="2.5" fill="#F2D58A"/><path d="M0-24v-12" stroke="#FFF6DF" stroke-width="4"/><circle cx="0" cy="-38" r="5" fill="#FF6B3D"/></g>
+</svg>
+        <div class="title">
+          <p>The world, 100 years from now</p>
+          <h1>2126</h1>
+        </div>
+      </div>
+      <p class="line">The same sunrise, seen by our great-grandchildren.</p>
+      <ul class="labels">
+        <li style="--x:218;--y:468;--w:170">A small town on the Moon</li>
+        <li class="right" style="--x:900;--y:416;--w:160">A lift that climbs to orbit</li>
+        <li class="ink" style="--x:344;--y:706;--w:130">Towers that grow food</li>
+        <li style="--x:846;--y:1050;--w:330">Trains that glide on magnets</li>
+        <li style="--x:64;--y:1240;--w:330">Streets that rise with the tide</li>
+        <li class="right low" style="--x:840;--b:38.4;--w:300">Mangrove forests that guard the coast</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="art life">
+      <div class="stage">
+<svg role="img" aria-label="A tree as tall as the sky, with cities in its branches, grows from the sea in front of a giant sun. At its heart a parent lifts a newborn child, and a crowd on the shore looks up." viewBox="0 0 1600 2400">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090D26"/><stop offset=".38" stop-color="#2A2463"/><stop offset=".7" stop-color="#8A3B72"/><stop offset=".9" stop-color="#EE7350"/><stop offset="1" stop-color="#FFC36B"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A3B72"/><stop offset=".45" stop-color="#4A3580"/><stop offset="1" stop-color="#2A2463"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFF1C9"/><stop offset="1" stop-color="#FFD071"/></radialGradient>
+<radialGradient id="halo"><stop offset=".6" stop-color="#FFC36B" stop-opacity=".55"/><stop offset="1" stop-color="#FFC36B" stop-opacity="0"/></radialGradient>
+<pattern id="lit" width="18" height="20" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="4" height="8" rx="1" fill="#FFDF94"/><rect x="11" y="4" width="4" height="8" rx="1" fill="#F59A5B"/></pattern>
+<pattern id="lit2" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="5" height="6" rx="1" fill="#FFC36B"/></pattern>
+
+<g id="stars" fill="#FFF1C9"><circle cx="60" cy="90" r="2"/><circle cx="130" cy="260" r="1.6"/><circle cx="210" cy="60" r="2.6"/><circle cx="300" cy="180" r="1.5"/><circle cx="370" cy="40" r="2"/><circle cx="450" cy="120" r="1.6"/><circle cx="40" cy="380" r="2.4"/><circle cx="180" cy="430" r="1.5"/><circle cx="90" cy="560" r="2"/><circle cx="240" cy="320" r="2"/><circle cx="520" cy="30" r="2.4"/><circle cx="30" cy="720" r="1.8"/><circle cx="610" cy="80" r="1.6"/><circle cx="110" cy="160" r="1.4"/><circle cx="340" cy="100" r="1.4"/><circle cx="700" cy="40" r="2"/><circle cx="20" cy="220" r="1.5"/><circle cx="270" cy="20" r="1.4"/></g>
+<g id="rays"><path d="M-5-640L0-900L5-640z"/><path d="M-3-640L0-760L3-640z" transform="rotate(5)"/><path d="M-3-640L0-810L3-640z" transform="rotate(10)"/></g>
+<g id="rays3"><use href="#rays"/><use href="#rays" transform="rotate(15)"/><use href="#rays" transform="rotate(30)"/><use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(60)"/><use href="#rays" transform="rotate(75)"/></g>
+<g id="station"><path d="M-34 0H34" stroke="#FFF1C9" stroke-width="4"/><rect x="-44" y="-15" width="20" height="30" rx="2" fill="#7C8BE0"/><rect x="24" y="-15" width="20" height="30" rx="2" fill="#7C8BE0"/><circle r="12" fill="#FFF1C9"/><circle r="5" fill="#EE7350"/></g>
+
+<g id="lamp"><path d="M0 0V26" stroke="#FFDF94" stroke-width="2"/><circle cy="32" r="7" fill="#FFF1C9"/></g>
+<g id="town"><path d="M-70 0V-34a16 16 0 0 1 32 0V0zM36 0V-40a18 18 0 0 1 36 0V0z" fill="#FFF1C9"/><path d="M-30 0V-78Q-15-104 0-78V0z" fill="#F7E3B4"/><path d="M4 0V-56a14 14 0 0 1 28 0V0z" fill="#FFFFFF"/><path d="M-15-92V-118" stroke="#FFFFFF" stroke-width="3"/><circle cx="-15" cy="-120" r="4" fill="#EE7350"/><g fill="#8A3B72"><rect x="-60" y="-32" width="5" height="8"/><rect x="-51" y="-32" width="5" height="8"/><rect x="-22" y="-74" width="5" height="9"/><rect x="-13" y="-74" width="5" height="9"/><rect x="-22" y="-56" width="5" height="9"/><rect x="-13" y="-56" width="5" height="9"/><rect x="-22" y="-38" width="5" height="9"/><rect x="-13" y="-38" width="5" height="9"/><rect x="11" y="-52" width="5" height="8"/><rect x="20" y="-52" width="5" height="8"/><rect x="11" y="-36" width="5" height="8"/><rect x="20" y="-36" width="5" height="8"/><rect x="46" y="-38" width="5" height="8"/><rect x="56" y="-38" width="5" height="8"/></g></g>
+<g id="canopy"><use href="#lamp" x="-96" y="22"/><use href="#lamp" x="-52" y="40"/><use href="#lamp" x="6" y="44"/><use href="#lamp" x="58" y="38"/><use href="#lamp" x="104" y="20"/><use href="#town" x="0" y="-52"/>
+<g fill="#0E4A4E"><circle cx="-92" cy="0" r="46"/><circle cx="-34" cy="12" r="48"/><circle cx="34" cy="12" r="48"/><circle cx="94" cy="0" r="46"/></g>
+<g fill="#16776A"><circle cx="-110" cy="-16" r="36"/><circle cx="-60" cy="-30" r="42"/><circle cx="0" cy="-22" r="44"/><circle cx="62" cy="-30" r="42"/><circle cx="112" cy="-16" r="34"/></g>
+<g fill="#2FA57C"><circle cx="-116" cy="-28" r="22"/><circle cx="-72" cy="-46" r="27"/><circle cx="-18" cy="-42" r="26"/><circle cx="38" cy="-46" r="28"/><circle cx="88" cy="-40" r="24"/><circle cx="122" cy="-24" r="17"/></g>
+<g fill="#8FD694"><circle cx="-122" cy="-36" r="10"/><circle cx="-80" cy="-56" r="13"/><circle cx="-26" cy="-52" r="12"/><circle cx="30" cy="-58" r="13"/><circle cx="84" cy="-50" r="11"/></g>
+<g fill="#FFDF94"><circle cx="-90" cy="4" r="4"/><circle cx="-58" cy="18" r="4"/><circle cx="-24" cy="2" r="4"/><circle cx="14" cy="20" r="4"/><circle cx="46" cy="0" r="4"/><circle cx="78" cy="16" r="4"/><circle cx="108" cy="2" r="4"/></g></g>
+
+<g id="limbs" fill="none" stroke-linecap="round"><path d="M20 1320C60 1180 240 1190 430 1100" stroke-width="46"/><path d="M10 1200C60 1030 270 1000 570 890" stroke-width="40"/><path d="M10 1160C80 900 300 800 450 660" stroke-width="34"/><path d="M0 1120C100 860 120 640 212 480" stroke-width="30"/><path d="M210 1040C300 980 320 930 326 880" stroke-width="22"/></g>
+<g id="crownR"><use href="#canopy" transform="translate(212 460) scale(1.1)"/><use href="#canopy" transform="translate(196 690) scale(.72)"/><use href="#canopy" transform="translate(452 640) scale(1.2)"/><use href="#canopy" transform="translate(328 866) scale(.86)"/><use href="#canopy" transform="translate(586 876) scale(1.22)"/><use href="#canopy" transform="translate(440 1092) scale(1.14)"/></g>
+<g id="roots" fill="none" stroke-linecap="round"><path d="M90 1760C130 1840 150 1900 160 1990" stroke-width="40"/><path d="M150 1770C290 1790 340 1850 366 1960" stroke-width="44"/><path d="M220 1780C420 1776 540 1830 596 1930" stroke-width="38"/></g>
+<g id="cityBack"><path d="M250 1770V1640l24-40 24 40v130zM330 1770V1560q22-50 44 0v210zM410 1770V1620h40v150zM470 1770V1520l20-70 20 70v250zM540 1770V1600q26-44 52 0v170zM620 1770V1500q18-60 36 0v270zM680 1770V1590h46v180zM740 1770V1540l30-60 30 60v230z"/></g>
+<g id="cityFront"><path d="M290 1770v-90q24-34 48 0v90zM360 1770v-130h44v130zM430 1770v-170q30-60 60 0v170zM512 1770v-110h46v110zM576 1770v-200l22-60 22 60v200zM640 1770v-130q28-40 56 0v130zM716 1770v-230q42-80 84 0v230z"/></g>
+<g id="craft"><path d="M-46 0Q-10-20 46-3Q10 14-46 0z" fill="#FFF1C9"/><path d="M6-10Q26-12 46-3L10-2z" fill="#2A2463"/><path d="M-46 0H-92" stroke="#FFDF94" stroke-width="4" stroke-linecap="round"/></g>
+<g id="boat"><path d="M-34 0H34L24 14H-24z" fill="#070A1C"/><path d="M-3 0V-44L24-6z" fill="#FFF1C9"/><circle cx="-14" cy="-8" r="6" fill="#FFDF94"/><rect x="-26" y="22" width="52" height="4" rx="2" fill="#FFDF94"/></g>
+
+<g id="crowd"><path d="M0 0L4-56Q14-66 24-56L30 0zM34 0L38-40Q45-48 52-40L56 0zM62 0L66-62Q77-72 88-62L94 0zM100 0L104-54Q114-64 124-54L128 0zM134 0L138-34Q144-41 150-34L153 0zM158 0L162-60Q173-70 184-60L190 0z"/><circle cx="14" cy="-74" r="10"/><circle cx="45" cy="-55" r="8"/><circle cx="77" cy="-81" r="11"/><circle cx="114" cy="-72" r="10"/><circle cx="144" cy="-47" r="7"/><circle cx="173" cy="-79" r="11"/><path d="M24-52L36-88M66-56L52-94M124-50L138-86M184-56L198-96" fill="none" stroke="#070A1C" stroke-width="8" stroke-linecap="round"/><g fill="#FFDF94"><circle cx="37" cy="-98" r="7"/><circle cx="51" cy="-104" r="7"/><circle cx="139" cy="-96" r="7"/><circle cx="199" cy="-106" r="7"/></g></g>
+</defs>
+
+<rect width="1600" height="1780" fill="url(#sky)"/>
+<use href="#stars"/><use href="#stars" transform="translate(1600 0) scale(-1 1)"/><use href="#stars" transform="translate(60 30) scale(.8 1.5)"/><use href="#stars" transform="translate(1530 60) scale(-.75 1.6)"/>
+
+<g transform="translate(800 800)">
+<circle r="900" fill="url(#halo)"/>
+<g fill="#FFDF94"><use href="#rays3"/><use href="#rays3" transform="rotate(90)"/><use href="#rays3" transform="rotate(180)"/><use href="#rays3" transform="rotate(270)"/></g>
+<circle r="640" fill="#F28A55"/><circle r="590" fill="#F9B45F"/><circle r="480" fill="#FFCB74"/><circle r="350" fill="#FFDF94"/><circle r="210" fill="#FFF1C9"/>
+<circle r="715" fill="none" stroke="#FFF1C9" stroke-width="3"/><circle r="752" fill="none" stroke="#FFF1C9" stroke-width="2" stroke-dasharray="4 14"/>
+<use href="#station" transform="rotate(-32) translate(0 -715)"/><use href="#station" transform="rotate(32) translate(0 -715)"/><use href="#station" transform="rotate(-68) translate(0 -715) scale(.8)"/><use href="#station" transform="rotate(68) translate(0 -715) scale(.8)"/><use href="#station" transform="rotate(0) translate(0 -715) scale(1.2)"/>
+</g>
+
+<g transform="translate(150 150)"><circle r="74" fill="#F7E3B4"/><path d="M0-74a74 74 0 0 1 0 148a100 100 0 0 0 0-148z" fill="#C9B48E"/><path d="M-46 30a16 16 0 0 1 32 0zM-18 30a11 11 0 0 1 22 0z" fill="#2A2463"/><g fill="#EE7350"><circle cx="-34" cy="24" r="3"/><circle cx="-26" cy="24" r="3"/><circle cx="-7" cy="25" r="2.5"/></g></g>
+
+<g transform="translate(800 0)">
+<g fill="#A64A6E"><use href="#cityBack"/><use href="#cityBack" transform="scale(-1 1)"/></g>
+<g fill="#4A2A63"><use href="#cityFront"/><use href="#cityFront" transform="scale(-1 1)"/></g>
+<g fill="url(#lit2)"><use href="#cityFront"/><use href="#cityFront" transform="scale(-1 1)"/></g>
+</g>
+
+<rect y="1766" width="1600" height="634" fill="url(#sea)"/>
+<g fill="#FFC36B"><rect x="560" y="1782" width="480" height="8" rx="4"/><rect x="470" y="1806" width="660" height="9" rx="4"/><rect x="540" y="1834" width="520" height="9" rx="4"/><rect x="430" y="1864" width="740" height="10" rx="5"/><rect x="520" y="1896" width="560" height="10" rx="5"/><rect x="460" y="1930" width="690" height="11" rx="5"/><rect x="560" y="1966" width="480" height="11" rx="5"/><rect x="500" y="2002" width="600" height="12" rx="6"/><rect x="600" y="2040" width="400" height="12" rx="6"/></g>
+<g fill="#EE7350"><rect x="90" y="1796" width="220" height="6" rx="3"/><rect x="1250" y="1810" width="260" height="6" rx="3"/><rect x="40" y="1862" width="180" height="7" rx="3"/><rect x="1380" y="1880" width="170" height="7" rx="3"/><rect x="110" y="1960" width="160" height="7" rx="3"/><rect x="1300" y="1990" width="200" height="7" rx="3"/></g>
+
+<g transform="translate(800 0)">
+<g stroke="#2B1640"><use href="#roots"/><use href="#roots" transform="scale(-1 1)"/></g>
+<g stroke="#2B1640"><use href="#limbs"/><use href="#limbs" transform="scale(-1 1)"/></g>
+<path d="M0 1200V340" stroke="#2B1640" stroke-width="34"/>
+<path d="M-92 1130C-70 1260-76 1480-130 1640C-165 1740-240 1790-340 1800H340C240 1790 165 1740 130 1640C76 1480 70 1260 92 1130Q0 1040-92 1130z" fill="#2B1640"/>
+<path d="M-70 1180C-56 1300-60 1490-106 1640C-130 1710-160 1750-200 1780H200C160 1750 130 1710 106 1640C60 1490 56 1300 70 1180z" fill="url(#lit)"/>
+<g fill="none" stroke-linecap="round"><path d="M-78 1220Q0 1290 74 1226M-76 1330Q0 1400 74 1336M-84 1440Q0 1514 82 1446M-104 1550Q0 1630 102 1556M-140 1660Q0 1742 138 1666" stroke="#16776A" stroke-width="22"/><path d="M-72 1218Q0 1282 68 1224M-70 1328Q0 1392 68 1334M-78 1438Q0 1506 76 1444M-98 1548Q0 1622 96 1554M-134 1658Q0 1734 132 1664" stroke="#8FD694" stroke-width="6" stroke-dasharray="1 15"/></g>
+<use href="#crownR"/><use href="#crownR" transform="scale(-1 1)"/>
+<use href="#canopy" transform="translate(0 590) scale(.8)"/><use href="#canopy" transform="translate(0 350) scale(1.4)"/>
+
+<circle cy="960" r="186" fill="#FFDF94" opacity=".45"/><circle cy="960" r="158" fill="#2B1640"/><circle cy="960" r="144" fill="url(#glow)"/>
+<g fill="#2B1640"><path d="M-62 1090Q-50 1064 0 1062Q50 1064 62 1090A144 144 0 0 1-62 1090z"/><path d="M-30 1072L-24 984Q0 968 24 984L30 1072z"/><circle cy="954" r="19"/><path d="M-20 990Q-46 950-26 904M20 990Q46 950 26 904" fill="none" stroke="#2B1640" stroke-width="13" stroke-linecap="round"/></g>
+<g fill="#C94F3D"><circle cy="866" r="13"/><path d="M-14 882Q0 874 14 882L18 908Q0 918-18 908z"/><path d="M-13 886L-31 868M13 886L31 868M-9 908L-17 924M9 908L17 924" fill="none" stroke="#C94F3D" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+
+<use href="#craft" x="250" y="1330"/><use href="#craft" x="370" y="1400"/><use href="#craft" transform="translate(1340 1300) scale(-1 1)"/><use href="#craft" transform="translate(1210 1420) scale(-.8 .8)"/><use href="#craft" transform="translate(150 1470) scale(.7)"/><use href="#craft" transform="translate(1470 1440) scale(-.7 .7)"/>
+<path d="M500 1330q12-12 22 0q10-12 22 0M556 1366q10-10 18 0q8-10 18 0M460 1380q9-9 16 0q7-9 16 0M1040 1340q12-12 22 0q10-12 22 0M1100 1380q10-10 18 0q8-10 18 0" fill="none" stroke="#2B1640" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+<use href="#boat" x="120" y="1910"/><use href="#boat" transform="translate(310 1990) scale(1.3)"/><use href="#boat" transform="translate(1290 1950) scale(-1.2 1.2)"/><use href="#boat" transform="translate(1490 1900) scale(-1 1)"/><use href="#boat" transform="translate(720 1960) scale(.8)"/><use href="#boat" transform="translate(890 1990) scale(-.9 .9)"/><use href="#boat" transform="translate(60 2010) scale(1.1)"/>
+
+<path d="M0 2100Q400 2140 800 2130T1600 2100V2400H0z" fill="#070A1C"/>
+<g fill="#070A1C"><use href="#crowd" x="10" y="2116"/><use href="#crowd" x="214" y="2130"/><use href="#crowd" x="420" y="2138"/><use href="#crowd" x="620" y="2140"/><use href="#crowd" x="818" y="2140"/><use href="#crowd" x="1016" y="2136"/><use href="#crowd" x="1212" y="2128"/><use href="#crowd" x="1408" y="2116"/></g>
+</svg>
+      </div>
+      <div class="foot">
+        <h2>2126</h2>
+        <div class="words">
+          <p>A whole world, grown around one life.</p>
+          <p class="small">The world, 100 years from now</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="art beneath">
+      <div class="stage">
+        <canvas id="beneath" width="720" height="1280" role="img" aria-label="A moving 3D scene. A perfect golden city floats on a calm sea in 2036. Beneath the water, red threads run from every person to a giant eye, sand pours from the crumbling island, old homes lie drowned, and a child guards one small glowing tree."></canvas>
+        <h2>2036</h2>
+        <p id="above">Everything looks perfect from up here.</p>
+        <p class="below" id="below">The truth was always under the water.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Fazlu</span>
+    <span>AI · Mobile Video · Malayalam</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // "2036, beneath the surface": WebGL scene. The camera orbits the city, dives under the sea and returns.
+  class BeneathScene {
+    constructor(canvas, above, below) {
+      this.el = canvas; this.elA = above; this.elB = below;
+      this.yaw = 0; this.drag = null; this.time = 0; this.last = 0; this.raf = 0;
+      this.down = (e) => { this.drag = e.clientX; this.el.setPointerCapture(e.pointerId); };
+      this.move = (e) => { if (this.drag === null) return; this.yaw += (e.clientX - this.drag) * 0.006; this.drag = e.clientX; if (this.still) this.draw(); };
+      this.up = () => { this.drag = null; };
+    }
+    build() {
+      const V = [];
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+      const pt = (p, n, c, m) => { V.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m); };
+      const tri = (a, b, c, col, m) => { const n = norm(cross(sub(b, a), sub(c, a))); pt(a, n, col, m); pt(b, n, col, m); pt(c, n, col, m); };
+      const quad = (a, b, c, d, n, col, m) => { pt(a, n, col, m); pt(b, n, col, m); pt(c, n, col, m); pt(a, n, col, m); pt(c, n, col, m); pt(d, n, col, m); };
+      const box = (x, y, z, w, h, d, col, m) => {
+        const a = x - w / 2, b = x + w / 2, c = z - d / 2, e = z + d / 2, t = y + h;
+        quad([a, y, e], [b, y, e], [b, t, e], [a, t, e], [0, 0, 1], col, m);
+        quad([a, y, c], [b, y, c], [b, t, c], [a, t, c], [0, 0, -1], col, m);
+        quad([a, y, c], [a, y, e], [a, t, e], [a, t, c], [-1, 0, 0], col, m);
+        quad([b, y, c], [b, y, e], [b, t, e], [b, t, c], [1, 0, 0], col, m);
+        quad([a, t, c], [b, t, c], [b, t, e], [a, t, e], [0, 1, 0], col, 0);
+      };
+      const lathe = (prof, seg, cx, cy, cz, col, m, wob) => {
+        for (let i = 0; i < prof.length - 1; i++) {
+          const p = prof[i], q = prof[i + 1];
+          const sl = norm([p[1] - q[1], q[0] - p[0], 0]);
+          for (let j = 0; j < seg; j++) {
+            const at = (r, y, k) => { const a = k / seg * 6.28318; const w = wob ? 1 + wob * Math.sin(k * 2.4 + y * 1.7) * (k % seg === 0 ? 0 : 1) : 1; return [cx + Math.cos(a) * r * w, cy + y, cz + Math.sin(a) * r * w]; };
+            const nn = (k) => { const a = k / seg * 6.28318; return [Math.cos(a) * sl[0], sl[1], Math.sin(a) * sl[0]]; };
+            const A = at(p[0], p[1], j), B = at(p[0], p[1], j + 1), C = at(q[0], q[1], j + 1), D = at(q[0], q[1], j);
+            if (wob) { const n = nn(j + 0.5); quad(A, B, C, D, n, col, m); }
+            else { const n0 = nn(j), n1 = nn(j + 1); pt(A, n0, col, m); pt(B, n1, col, m); pt(C, n1, col, m); pt(A, n0, col, m); pt(C, n1, col, m); pt(D, n0, col, m); }
+          }
+        }
+      };
+      const ball = (x, y, z, r, col, m, st, sg) => {
+        for (let i = 0; i < st; i++) for (let j = 0; j < sg; j++) {
+          const at = (u, v) => { const a = u / st * 3.14159, b = v / sg * 6.28318; return [Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)]; };
+          const n = [at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j)];
+          [0, 1, 2, 0, 2, 3].forEach((k) => pt([x + n[k][0] * r, y + n[k][1] * r, z + n[k][2] * r], n[k], col, m));
+        }
+      };
+      const rod = (a, b, r0, r1, col, m) => {
+        const d = norm(sub(b, a)); const s = norm(cross(d, Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])); const u = cross(d, s);
+        for (let k = 0; k < 4; k++) {
+          const dir = (q) => { const g = q * 1.5708; return [s[0] * Math.cos(g) + u[0] * Math.sin(g), s[1] * Math.cos(g) + u[1] * Math.sin(g), s[2] * Math.cos(g) + u[2] * Math.sin(g)]; };
+          const p = dir(k), q = dir(k + 1), n = norm([p[0] + q[0], p[1] + q[1], p[2] + q[2]]);
+          const mv = (o, v, r) => [o[0] + v[0] * r, o[1] + v[1] * r, o[2] + v[2] * r];
+          quad(mv(a, p, r0), mv(a, q, r0), mv(b, q, r1), mv(b, p, r1), n, col, m);
+        }
+      };
+      const person = (x, y, z, s, col) => {
+        lathe([[0.2 * s, 0], [0.22 * s, 0.4 * s], [0.13 * s, 0.72 * s], [0, 0.76 * s]], 8, x, y, z, col, 0);
+        ball(x, y + 0.92 * s, z, 0.16 * s, [0.42, 0.26, 0.18], 0, 5, 8);
+      };
+
+      const ivory = [0.96, 0.9, 0.8], gold = [0.95, 0.68, 0.3], glass = [0.38, 0.62, 0.72], rose = [0.9, 0.66, 0.58];
+      lathe([[0, 0.3], [9.2, 0.3], [9.5, 0.12], [9.4, -0.1]], 64, 0, 0, 0, ivory, 0);
+      lathe([[9.3, -0.1], [8.4, -0.9], [6.4, -2], [4.5, -3.2], [2.7, -4.7], [1.2, -6], [0, -7.2]], 22, 0, 0, 0, [0.52, 0.42, 0.38], 0, 0.07);
+      let made = 0;
+      const put = [];
+      for (let i = 0; i < 900 && made < 92; i++) {
+        const a = rnd() * 6.28318, r = 1.7 + rnd() * 6.1, x = Math.cos(a) * r, z = Math.sin(a) * r, w = 0.55 + rnd() * 0.55, d = 0.55 + rnd() * 0.55;
+        if (put.some((p) => Math.abs(p[0] - x) < (p[2] + w) / 2 + 0.12 && Math.abs(p[1] - z) < (p[3] + d) / 2 + 0.12)) continue;
+        put.push([x, z, w, d]); made++;
+        const h = 1 + Math.pow(1 - r / 8.6, 1.4) * 10 * (0.55 + rnd() * 0.75) + rnd() * 0.9;
+        const c = [ivory, ivory, gold, glass, rose][Math.floor(rnd() * 5)];
+        box(x, 0.3, z, w, h, d, c, 1);
+        const k = rnd();
+        if (k < 0.35) ball(x, h + 0.35, z, Math.min(w, d) * 0.5, [0.3, 0.62, 0.42], 0, 5, 8);
+        else if (k < 0.65) { box(x, h + 0.3, z, w * 0.6, h * 0.16, d * 0.6, c, 1); rod([x, h * 1.16 + 0.3, z], [x, h * 1.16 + 1.2, z], 0.03, 0.01, ivory, 0); }
+        else if (k < 0.8) lathe([[Math.min(w, d) * 0.5, 0], [Math.min(w, d) * 0.3, 0.5], [0, 1]], 10, x, h + 0.3, z, gold, 0);
+      }
+      lathe([[1.15, 0.3], [0.75, 3], [0.5, 7], [0.36, 11], [0.6, 13.4], [0.9, 14.2], [0.3, 14.6], [0, 14.7]], 20, 0, 0, 0, ivory, 0);
+      ball(0, 16.6, 0, 1.75, [1, 0.8, 0.42], 2, 16, 24);
+      for (let i = 0; i < 72; i++) { const a = i / 72 * 6.28318, b = (i + 0.86) / 72 * 6.28318, R = 8.9; rod([Math.cos(a) * R, 7.4, Math.sin(a) * R], [Math.cos(b) * R, 7.4, Math.sin(b) * R], 0.11, 0.11, i % 6 ? ivory : [1, 0.75, 0.4], i % 6 ? 0 : 2); }
+
+      const robes = [[0.93, 0.9, 0.84], [0.8, 0.35, 0.28], [0.25, 0.4, 0.6], [0.9, 0.7, 0.35], [0.3, 0.55, 0.45]];
+      for (let i = 0; i < 44; i++) {
+        const a = (i + rnd() * 0.5) / 44 * 6.28318, x = Math.cos(a) * 8.75, z = Math.sin(a) * 8.75;
+        person(x, 0.3, z, 0.95 + rnd() * 0.25, robes[i % 5]);
+        box(x * 1.035, 0.95, z * 1.035, 0.16, 0.22, 0.16, [0.6, 0.95, 1], 2);
+        rod([x * 1.045, 0.3, z * 1.045], [0, -10.8, 0], 0.035, 0.035, [1, 0.22, 0.16], 4);
+      }
+
+      const bed = [];
+      for (let i = 0; i <= 14; i++) bed.push([i * i * 0.36, Math.sin(i * 1.3) * 0.22 * Math.min(i, 5) * 0.4]);
+      lathe(bed.map((p) => [p[0], p[1]]).reverse(), 40, 0, -20, 0, [0.42, 0.44, 0.4], 0);
+      for (let i = 0; i < 17; i++) {
+        const a = i / 17 * 6.28318 + rnd() * 0.25, r = 4.6 + rnd() * 6.5, x = Math.cos(a) * r, z = Math.sin(a) * r, y = -20.5, w = 1.5 + rnd() * 0.8, d = 1.2 + rnd() * 0.5, h = 1.4 + rnd() * 0.4;
+        box(x, y, z, w, h, d, [0.72, 0.68, 0.6], 0);
+        const t = y + h, L = w / 2 + 0.25, D = d / 2 + 0.25, tile = [0.7, 0.3, 0.2];
+        const p = [[x - L, t, z - D], [x + L, t, z - D], [x + L, t, z + D], [x - L, t, z + D]], q = [[x - L * 0.55, t + 0.85, z], [x + L * 0.55, t + 0.85, z]];
+        tri(p[0], p[1], q[1], tile, 0); tri(p[0], q[1], q[0], tile, 0); tri(p[3], q[1], p[2], tile, 0); tri(p[3], q[0], q[1], tile, 0); tri(p[0], q[0], p[3], tile, 0); tri(p[1], p[2], q[1], tile, 0);
+        const lit = i % 6 === 2 ? 2 : 0, wc = lit ? [1, 0.75, 0.35] : [0.08, 0.1, 0.12];
+        box(x, y + 0.7, z, 0.34, 0.4, d + 0.06, wc, lit); box(x, y + 0.7, z, w + 0.06, 0.4, 0.34, wc, lit);
+        if (i % 3 === 0) {
+          const px = x + 1.7, pz = z + 0.6, top = [px + 0.5, -16.4, pz];
+          rod([px, -20.4, pz], [px + 0.15, -18.4, pz], 0.12, 0.1, [0.4, 0.33, 0.26], 0); rod([px + 0.15, -18.4, pz], top, 0.1, 0.07, [0.4, 0.33, 0.26], 0);
+          for (let k = 0; k < 7; k++) { const g = k / 7 * 6.28318, cx = Math.cos(g), cz = Math.sin(g); const m1 = [top[0] + cx * 0.8, top[1] + 0.2, top[2] + cz * 0.8], e = [top[0] + cx * 1.5, top[1] - 0.5, top[2] + cz * 1.5], s = [-cz * 0.2, 0, cx * 0.2]; tri(top, [m1[0] + s[0], m1[1], m1[2] + s[2]], [m1[0] - s[0], m1[1], m1[2] - s[2]], [0.24, 0.4, 0.33], 0); tri([m1[0] + s[0], m1[1], m1[2] + s[2]], e, [m1[0] - s[0], m1[1], m1[2] - s[2]], [0.24, 0.4, 0.33], 0); }
+        }
+      }
+      rod([0, -20.1, 0], [0.08, -18.6, 0], 0.13, 0.07, [0.45, 0.35, 0.2], 0);
+      rod([0.05, -18.9, 0], [0.6, -18.1, 0.2], 0.06, 0.03, [0.45, 0.35, 0.2], 0); rod([0.05, -19, 0], [-0.55, -18.2, -0.2], 0.06, 0.03, [0.45, 0.35, 0.2], 0);
+      [[0.08, -17.9, 0, 0.62], [0.7, -17.95, 0.25, 0.42], [-0.62, -18.05, -0.25, 0.44], [0.1, -18, 0.6, 0.38], [0, -18.05, -0.62, 0.38]].forEach((b) => ball(b[0], b[1], b[2], b[3], [0.5, 1, 0.55], 2, 7, 10));
+      person(1.5, -20.05, 0.9, 1.7, [1, 0.85, 0.5]);
+
+      const split = V.length / 10;
+      ball(0, 0, 0, 3, [0.93, 0.88, 0.8], 3, 30, 44);
+      return { data: new Float32Array(V), split: split, count: V.length / 10 };
+    }
+
+    points() {
+      const P = [];
+      let s = 99; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      for (let i = 0; i < 1500; i++) { const st = Math.floor(rnd() * 11) / 11 * 6.28318; P.push(st + rnd() * 0.07, 8.9 + rnd() * 0.45, rnd(), 0); }
+      for (let i = 0; i < 150; i++) P.push(rnd() * 6.28318, 3 + rnd() * 9, rnd(), 1);
+      for (let i = 0; i < 260; i++) P.push(rnd() * 6.28318, 3 + rnd() * 22, rnd(), 2);
+      return new Float32Array(P);
+    }
+
+    camera(t) {
+      const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+      const s = ss(0.34, 0.54, t) - ss(0.86, 1, t), mix = (a, b) => a + (b - a) * s;
+      const a = t * 6.28318 + 0.6 + this.yaw, r = mix(42, 37), C = [Math.cos(a) * r, mix(13, -12), Math.sin(a) * r], T = [0, mix(5.6, -10.4), 0];
+      let F = [T[0] - C[0], T[1] - C[1], T[2] - C[2]]; const l = Math.hypot(F[0], F[1], F[2]); F = F.map((v) => v / l);
+      const h = Math.hypot(F[0], F[2]), R = [-F[2] / h, 0, F[0] / h];
+      const U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];
+      return { C: C, R: R, U: U, F: F, lid: ss(0.5, 0.6, t) - ss(0.86, 0.94, t), a: a };
+    }
+
+    shaders() {
+      const head = 'precision highp float;\nuniform vec3 uC,uR,uU,uF;uniform vec4 uP;uniform vec2 uE;uniform float uT,uLid;\n';
+      const proj = 'vec4 proj(vec3 w){vec3 p=w-uC;vec3 v=vec3(dot(p,uR),dot(p,uU),dot(p,uF));return vec4(v.x*uP.x,v.y*uP.y,v.z*uP.z+uP.w,v.z);}\n';
+      const sky = 'const vec3 S=vec3(.62,.12,-.775);\nvec3 sky(vec3 d){vec3 c=mix(vec3(1.,.66,.44),vec3(.62,.33,.5),smoothstep(0.,.12,d.y));c=mix(c,vec3(.07,.1,.25),smoothstep(.05,.33,d.y));float s=max(dot(d,S),0.);return c+vec3(1.,.6,.3)*(pow(s,12.)*.35+pow(s,300.)*.8);}\nvec3 deep(vec3 d){return mix(vec3(.008,.035,.06),vec3(.05,.27,.32),smoothstep(-.35,.5,d.y));}\n';
+      return {
+        bgV: 'attribute vec2 q;varying vec2 v;void main(){v=q;gl_Position=vec4(q,.9999,1.);}',
+        bgF: head + sky + 'varying vec2 v;void main(){vec3 d=normalize(uF+uR*v.x/uP.x+uU*v.y/uP.y);float w=smoothstep(.4,-.4,uC.y);vec3 s=mix(sky(vec3(d.x,max(d.y,0.),d.z)),vec3(.03,.17,.23),1.-smoothstep(-.08,-.035,d.y));gl_FragColor=vec4(mix(s,deep(d),w),1.);}',
+        obV: head + proj + 'attribute vec3 p,n,c;attribute float m;varying vec3 vp,vn,vl,vc;varying float vm;void main(){vec3 w=p,k=n;vl=n;if(m>2.5&&m<3.5){float a=uE.x;vec3 f=vec3(cos(a),0.,sin(a));vec3 r=vec3(-f.z,0.,f.x);w=r*p.x+vec3(0.,1.,0.)*p.y+f*p.z+vec3(0.,uE.y,0.);k=r*n.x+vec3(0.,1.,0.)*n.y+f*n.z;}vp=w;vn=k;vc=c;vm=m;gl_Position=proj(w);}',
+        obF: head + sky + 'varying vec3 vp,vn,vl,vc;varying float vm;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nvoid main(){vec3 n=normalize(vn);vec3 v=normalize(uC-vp);float un=smoothstep(.1,-.5,vp.y);\nfloat df=max(dot(n,normalize(vec3(.62,.45,-.775))),0.);\nvec3 c=vc*(mix(vec3(.42,.4,.56),vec3(.17,.34,.4),un)+df*mix(vec3(.95,.66,.42),vec3(.14,.42,.48),un));\nvec3 e=vec3(0.,uE.y,0.)-vp;c+=un*vc*vec3(1.,.3,.16)*max(dot(n,normalize(e))*.7+.3,0.)*uLid*30./(14.+dot(e,e));\nvec3 g=vec3(0.,-17.6,0.)-vp;c+=un*vc*vec3(.45,1.,.5)*max(dot(n,normalize(g))*.6+.4,0.)*9./(3.+dot(g,g));\nif(vm>.5&&vm<1.5&&abs(n.y)<.5){float u=abs(n.x)>.5?vp.z:vp.x;vec2 q=vec2(u*4.2,vp.y*2.6);vec2 f=fract(q);float on=step(.28,f.x)*step(.34,f.y);float l=h(floor(q)+floor(n.xz*3.));c=mix(c,mix(vec3(.16,.2,.34),vec3(1.,.78,.42),step(.5,l)),on*.85);}\nelse if(vm>1.5&&vm<2.5){c=vc*(1.+.25*max(dot(n,v),0.));}\nelse if(vm>3.5){c=vc*(.45+.9*pow(.5+.5*sin(vp.y*1.6+uT*3.),4.));}\nelse if(vm>2.5){vec3 q=normalize(vl);float d=acos(clamp(q.z,-1.,1.));float a=atan(q.y,q.x);float fi=.5+.5*sin(a*46.+sin(d*30.)*1.5);\nvec3 w=c*1.25+vec3(.16,.08,.06);w=mix(w,vec3(.6,.1,.07),smoothstep(.8,1.,abs(sin(a*9.+d*7.+sin(d*13.)*.7)))*smoothstep(.75,1.25,d)*.6);\nvec3 ir=mix(vec3(1.,.62,.16),vec3(.72,.09,.04),smoothstep(.26,.7,d))*(.6+.6*fi);w=mix(ir,w,smoothstep(.68,.73,d));w=mix(vec3(.01),w,smoothstep(.27,.31,d));w+=vec3(1.)*smoothstep(.13,.08,length(q.xy-vec2(.2,.24)))*step(0.,q.z);\nfloat li=uLid*.78*sqrt(max(1.-q.x*q.x*1.05,0.))-.015;float ld=smoothstep(li-.02,li+.02,abs(q.y));vec3 sk=vec3(.3,.2,.19)*(.5+.6*max(dot(n,v),0.))*(1.-.45*smoothstep(.1,0.,abs(abs(q.y)-li-.08)));if(q.z<-.1)ld=1.;c=mix(w,sk,ld);}\nfloat ds=length(uC-vp);float cw=smoothstep(.4,-.4,uC.y);\nc=mix(c,vec3(.03,.17,.23),(1.-cw)*un*(1.-exp(min(vp.y,0.)*.05)));\nc=mix(c,mix(vec3(.008,.035,.06),vec3(.05,.27,.32),smoothstep(-.35,.5,-v.y)),cw*(1.-exp(-ds*.005-pow(ds*.0165,4.))));\ngl_FragColor=vec4(c,1.);}',
+        waV: head + proj + 'attribute vec2 q;varying vec3 vp;void main(){vp=vec3(q.x*420.,0.,q.y*420.);gl_Position=proj(vp);}',
+        waF: head + sky + 'varying vec3 vp;void main(){vec2 p=vp.xz;float ds=length(vp-uC);float k=1./(1.+ds*.012);vec3 n=normalize(vec3((sin(p.x*1.1+uT*.9)+sin(p.y*.8-uT*1.1)+.6*sin((p.x+p.y)*1.9+uT*1.6))*k,17.,(cos(p.y*1.2+uT)+cos(p.x*.7-uT*.8)+.6*cos((p.x-p.y)*1.7+uT*1.4))*k));vec3 d=normalize(vp-uC);float f=pow(1.-abs(dot(d,n)),3.);vec3 r=reflect(d,n);r.y=abs(r.y);\nfloat up=step(0.,uC.y);vec3 c=mix(vec3(.03,.17,.23),sky(r),.12+.75*f);c+=vec3(1.,.7,.4)*pow(max(dot(r,S),0.),90.)*.7;\nfloat a=mix(.7,.96,f);vec3 lo=mix(vec3(.12,.45,.48),vec3(.9,.75,.55),pow(1.-f,4.)*.4)+vec3(.35)*pow(max(n.x*8.+.2,0.),3.);c=mix(lo,c,up);a=mix(mix(.3,.75,f),a,up);\nfloat fa=smoothstep(mix(45.,90.,up),mix(230.,380.,up),ds);c=mix(c,mix(deep(d),sky(vec3(d.x,0.,d.z)),up),fa);a=mix(a,1.,fa);gl_FragColor=vec4(c,a);}',
+        ptV: head + proj + 'attribute vec4 q;uniform float uS;varying vec4 vc;void main(){vec3 w;float s=.07;float k=q.z;if(q.w<.5){float f=fract(k+uT*.035*(.8+k*.4));float r=q.y+f*.5;w=vec3(cos(q.x)*r,.2-f*20.2,sin(q.x)*r);w.x+=sin(uT*.7+k*40.)*.08;vc=vec4(1.,.76,.36,.85);}else if(q.w<1.5){float a=q.x+uT*(.05+.08*k);w=vec3(cos(a)*q.y,2.+k*15.+sin(uT+k*20.)*.4,sin(a)*q.y);s=.1;vc=vec4(1.,.92,.72,.9);}else{w=vec3(cos(q.x)*q.y,-19.5+mod(k*19.+uT*.25,19.),sin(q.x)*q.y);s=.06;vc=vec4(.6,.9,.9,.4);}gl_Position=proj(w);gl_PointSize=max(1.5,s*uS/gl_Position.w);}',
+        ptF: 'precision highp float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vc.rgb,vc.a*smoothstep(.5,.2,d));}'
+      };
+    }
+
+    mount() {
+      const gl = this.el.getContext('webgl', { antialias: true, alpha: false });
+      if (!gl) return;
+      this.gl = gl;
+      const sh = this.shaders();
+      const prog = (v, f) => {
+        const p = gl.createProgram();
+        [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach((s) => { const o = gl.createShader(s[0]); gl.shaderSource(o, s[1]); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
+        gl.linkProgram(p); return p;
+      };
+      this.pBg = prog(sh.bgV, sh.bgF); this.pOb = prog(sh.obV, sh.obF); this.pWa = prog(sh.waV, sh.waF); this.pPt = prog(sh.ptV, sh.ptF);
+      const buf = (d) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
+      const m = this.build(), pts = this.points();
+      this.nOb = m.count; this.bOb = buf(m.data); this.nPt = pts.length / 4; this.bPt = buf(pts);
+      this.bQ = buf(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+      this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.start = () => {
+        cancelAnimationFrame(this.raf); this.still = this.mq.matches;
+        if (this.still) { this.time = 0.445 * this.period(); this.draw(); return; }
+        this.last = 0;
+        const loop = (now) => { if (this.last) this.time += Math.min(0.1, (now - this.last) / 1000); this.last = now; this.draw(); this.raf = requestAnimationFrame(loop); };
+        this.raf = requestAnimationFrame(loop);
+      };
+      this.mq.addEventListener('change', () => { if (this.seen) this.start(); });
+      this.el.addEventListener('pointerdown', this.down);
+      this.el.addEventListener('pointermove', this.move);
+      this.el.addEventListener('pointerup', this.up);
+      this.el.addEventListener('pointercancel', this.up);
+      // Only animate while the scene is on screen.
+      const watch = new IntersectionObserver((entries) => {
+        this.seen = entries[entries.length - 1].isIntersecting;
+        if (this.seen) this.start(); else cancelAnimationFrame(this.raf);
+      });
+      watch.observe(this.el);
+    }
+    period() { return 36; } // seconds for one dive and return
+
+    draw() {
+      const gl = this.gl, W = 720, H = 1280, t = (this.time / this.period()) % 1, k = this.camera(t);
+      const fy = 1 / Math.tan(0.436), fx = fy * H / W, n = 0.3, f = 700;
+      const set = (p) => {
+        gl.useProgram(p); const u = (s) => gl.getUniformLocation(p, s);
+        gl.uniform3fv(u('uC'), k.C); gl.uniform3fv(u('uR'), k.R); gl.uniform3fv(u('uU'), k.U); gl.uniform3fv(u('uF'), k.F);
+        gl.uniform4f(u('uP'), fx, fy, (f + n) / (f - n), -2 * f * n / (f - n)); gl.uniform2f(u('uE'), k.a + Math.sin(this.time * 0.5) * 0.12, -10.8);
+        gl.uniform1f(u('uT'), this.time); gl.uniform1f(u('uLid'), k.lid); gl.uniform1f(u('uS'), H * fy / 2);
+      };
+      const at = (p, s, c, st, o) => { const l = gl.getAttribLocation(p, s); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, st * 4, o * 4); };
+      gl.viewport(0, 0, W, H); gl.depthMask(true); gl.clearColor(0.06, 0.14, 0.22, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+      set(this.pBg); gl.bindBuffer(gl.ARRAY_BUFFER, this.bQ); at(this.pBg, 'q', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.DEPTH_TEST);
+      set(this.pOb); gl.bindBuffer(gl.ARRAY_BUFFER, this.bOb); at(this.pOb, 'p', 3, 10, 0); at(this.pOb, 'n', 3, 10, 3); at(this.pOb, 'c', 3, 10, 6); at(this.pOb, 'm', 1, 10, 9); gl.drawArrays(gl.TRIANGLES, 0, this.nOb);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      const water = () => { set(this.pWa); gl.bindBuffer(gl.ARRAY_BUFFER, this.bQ); at(this.pWa, 'q', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+      const dust = () => { set(this.pPt); gl.bindBuffer(gl.ARRAY_BUFFER, this.bPt); at(this.pPt, 'q', 4, 4, 0); gl.drawArrays(gl.POINTS, 0, this.nPt); };
+      if (k.C[1] > 0) { dust(); water(); } else { water(); dust(); }
+      gl.depthMask(true);
+      // The still frame sits at the waterline, mid-fade, so show the second caption in full there.
+      const w = this.still ? 1 : Math.min(1, Math.max(0, (1.5 - k.C[1]) / 5));
+      if (this.elA) this.elA.style.opacity = String(Math.max(0, 1 - w * 2));
+      if (this.elB) this.elB.style.opacity = String(Math.max(0, w * 2 - 1));
+    }
+  }
+
+  new BeneathScene(document.getElementById('beneath'), document.getElementById('above'), document.getElementById('below')).mount();
+</script>
+</body>
+</html>
