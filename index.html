@@ -44,6 +44,8 @@
   h2{font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.02em;margin-bottom:10px}
   .sub{color:var(--muted);margin-bottom:38px;max-width:60ch}
 
+  .trailer{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
   .card .num{font-size:.8rem;color:var(--amber);letter-spacing:.1em;margin-bottom:14px}
@@ -101,6 +103,17 @@
     </div>
   </div>
 </header>
+
+<section id="trailer">
+  <div class="wrap">
+    <h2>Channel trailer</h2>
+    <p class="sub">30 second-il ariyaam, ee channel enthaanennu.</p>
+    <video class="trailer" controls playsinline preload="none" width="1920" height="1080" poster="video/fazlu-trailer-poster.jpg" aria-label="Fazlu channel trailer">
+      <source src="video/fazlu-trailer.mp4" type="video/mp4">
+      <a href="video/fazlu-trailer.mp4">Trailer kaanuka</a>
+    </video>
+  </div>
+</section>
 
 <section id="topics">
   <div class="wrap">
