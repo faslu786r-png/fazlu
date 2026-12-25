@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2126-ile lokam — Fazlu</title>
+<meta name="description" content="100 varsham kazhinjaal lokam engane irikkum? Oru 3D scene-um randu posters-um.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;800&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#16161a; --line:#26262c;
+    --text:#f2efe9; --muted:#a19d96; --red:#ff3b30; --amber:#ffb347;
+    --display:"Unbounded",system-ui,sans-serif; --label:"Instrument Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:"Noto Sans Malayalam","Manjari","Segoe UI",system-ui,sans-serif;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,13,15,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
+  .logo span{color:var(--red)}
+  .back{font-size:.92rem;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--text)}
+
+  header{padding:64px 0 48px}
+  .tag{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+  h1{font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:14ch}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{margin-top:22px;font-size:1.15rem;color:var(--muted);max-width:52ch}
+
+  main.wrap{display:grid;gap:56px;padding-bottom:76px}
+  main.wrap > *{min-width:0}
+
+  /* Artwork: --u is one artboard pixel, so text scales with the picture */
+  figure{width:100%;max-width:896px;margin:0 auto}
+  .art{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;container-type:inline-size}
+  .art > *{position:absolute}
+  .art img,.art canvas{inset:0;width:100%;height:100%;display:block}
+  .art h2{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.04em}
+  figcaption{display:none;margin-top:12px;color:var(--muted);font-size:.95rem}
+  figcaption b{display:block;color:var(--text)}
+  figcaption ul{padding-left:20px}
+
+  .beneath{max-width:max(320px,calc(85vh * 9 / 16))}
+  .beneath .art{aspect-ratio:1080/1920;background:#10253a;color:#fff6e6}
+  .beneath .art > *{--u:calc(100cqw / 1080)}
+  .beneath canvas{cursor:grab;touch-action:pan-y}
+  .beneath canvas:active{cursor:grabbing}
+  .beneath h2{left:calc(64 * var(--u));top:calc(72 * var(--u));font-size:calc(170 * var(--u));pointer-events:none}
+  .beneath .line{left:calc(72 * var(--u));right:calc(72 * var(--u));bottom:calc(96 * var(--u));
+    font:400 calc(40 * var(--u))/1.4 var(--display);pointer-events:none}
+  #below{opacity:0}
+  #scene-error{inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+  #scene-error[hidden]{display:none}
+
+  .world .art{aspect-ratio:1200/1600;background:#0f4453;color:#fff6df}
+  .world .art > *{--u:calc(100cqw / 1200)}
+  .world .title{left:calc(60 * var(--u));top:calc(56 * var(--u))}
+  .world .title p{font:500 calc(30 * var(--u))/1.3 var(--display)}
+  .world h2{margin:calc(4 * var(--u)) 0 0 calc(-12 * var(--u));font-size:calc(300 * var(--u))}
+  .world .label{left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u))}
+  .world .label,.world .foot p + p{font:600 calc(24 * var(--u))/1.2 var(--label)}
+  .world .foot{left:calc(60 * var(--u));right:calc(60 * var(--u));top:calc(1486 * var(--u));
+    display:flex;justify-content:space-between;align-items:flex-end;gap:calc(40 * var(--u))}
+  .world .foot p{width:calc(660 * var(--u));font:500 calc(28 * var(--u))/1.35 var(--display)}
+  .world .foot p + p{width:calc(300 * var(--u));text-align:right}
+
+  .life .art{aspect-ratio:1600/2400;background:#070a1c;color:#fff1c9}
+  .life .art > *{--u:calc(100cqw / 1600)}
+  .life .foot{left:calc(80 * var(--u));right:calc(80 * var(--u));top:calc(2172 * var(--u));
+    display:flex;align-items:center;justify-content:space-between;gap:calc(60 * var(--u))}
+  .life h2{font-size:calc(200 * var(--u));color:#ffdf94}
+  .life .words{width:calc(760 * var(--u));display:grid;gap:calc(14 * var(--u))}
+  .life .words p{font:500 calc(42 * var(--u))/1.3 var(--display)}
+  .life .words p + p{font:400 calc(26 * var(--u))/1.4 var(--display);color:#f7e3b4}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* On phones the small print moves from the poster to a caption under it */
+  @media (max-width:639px){
+    .fine{visibility:hidden}
+    figcaption{display:block}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">Fazlu<span>.</span></a>
+    <a class="back" href="index.html">← Home</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="tag">Art · 3D</div>
+    <h1>2126-ile <em>lokam.</em></h1>
+    <p class="lead">100 varsham kazhinjaal lokam engane irikkum? Oru 3D scene-um randu posters-um. Scene thirikkaan drag cheyyu.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <figure class="beneath" lang="en">
+    <div class="art">
+      <canvas id="scene" width="720" height="1280" role="img" aria-label="A moving 3D scene. A perfect golden city floats on a calm sea in 2036. Beneath the water, red threads run from every person to a giant eye, sand pours from the crumbling island, old homes lie drowned, and a child guards one small glowing tree."></canvas>
+      <h2>2036</h2>
+      <p class="line" id="above">Everything looks perfect from up here.</p>
+      <p class="line" id="below">The truth was always under the water.</p>
+      <p id="scene-error" hidden>This 3D scene needs WebGL, which this browser does not support.</p>
+    </div>
+  </figure>
+
+  <figure class="world" lang="en">
+    <div class="art">
+      <img src="art/world-2126.svg" width="1200" height="1600" loading="lazy" alt="Sunrise over a coastal city in 2126: garden towers, a magnetic train, floating neighbourhoods, a lift to orbit and a family watching from the shore">
+      <div class="title">
+        <p class="fine">The world, 100 years from now</p>
+        <h2>2126</h2>
+      </div>
+      <p class="label fine" style="--x:218;--y:468;--w:170">A small town on the Moon</p>
+      <p class="label fine" style="--x:900;--y:416;--w:160;text-align:right">A lift that climbs to orbit</p>
+      <p class="label fine" style="--x:344;--y:706;--w:130;color:#0b2730">Towers that grow food</p>
+      <p class="label fine" style="--x:846;--y:1050;--w:330">Trains that glide on magnets</p>
+      <p class="label fine" style="--x:64;--y:1240;--w:330">Streets that rise with the tide</p>
+      <div class="foot fine">
+        <p>The same sunrise, seen by our great-grandchildren.</p>
+        <p>Mangrove forests that guard the coast</p>
+      </div>
+    </div>
+    <figcaption>
+      <b>The world, 100 years from now</b>
+      The same sunrise, seen by our great-grandchildren.
+      <ul>
+        <li>A small town on the Moon</li>
+        <li>A lift that climbs to orbit</li>
+        <li>Towers that grow food</li>
+        <li>Trains that glide on magnets</li>
+        <li>Streets that rise with the tide</li>
+        <li>Mangrove forests that guard the coast</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <figure class="life" lang="en">
+    <div class="art">
+      <img src="art/one-life-2126.svg" width="1600" height="2400" loading="lazy" alt="A tree as tall as the sky, with cities in its branches, grows from the sea in front of a giant sun. At its heart a parent lifts a newborn child, and a crowd on the shore looks up.">
+      <div class="foot">
+        <h2>2126</h2>
+        <div class="words fine">
+          <p>A whole world, grown around one life.</p>
+          <p>The world, 100 years from now</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <b>A whole world, grown around one life.</b>
+      The world, 100 years from now
+    </figcaption>
+  </figure>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Fazlu</span>
+    <span>AI · Mobile Video · Malayalam</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+<script type="module">
+  import { startBeneathScene } from './art/beneath.js';
+  const $ = (id) => document.getElementById(id);
+  try {
+    startBeneathScene({ canvas: $('scene'), above: $('above'), below: $('below') });
+  } catch (err) {
+    console.error(err);
+    $('above').hidden = $('below').hidden = true;
+    $('scene-error').hidden = false;
+  }
+</script>
+</body>
+</html>
